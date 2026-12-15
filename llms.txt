@@ -1,16 +1,15 @@
 # go-idempotency-keys
 
-> Idempotency-key middleware on Redis: deduplicates repeated POSTs, stores the response with a TTL and resolves races between replicas Go module `github.com/Trysac/u1401-go-idempotency-keys`, package `goidempotencykeys`, MIT licensed,
-> Go >= 1.23, standard library only.
+> Idempotency-Key middleware for Go net/http backed by Redis: deduplicates repeated POSTs, stores the response with a TTL and resolves races between replicas. Go module `github.com/Trysac/u1401-go-idempotency-keys`, package `goidempotencykeys`, MIT licensed, Go >= 1.23, depends on go-redis v9.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [README](README.md): problem, install, usage example, public API, limits
 - [Architecture](docs/ARCHITECTURE.md): shape of the package and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [Security](docs/SECURITY.md): threat model, defended and undefended risks
+- [Testing](docs/TESTING.md): how to run the tests and what they cover
 
 ## Optional
 
 - [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Project](docs/PROJECT.md): objective, scope and timeline
