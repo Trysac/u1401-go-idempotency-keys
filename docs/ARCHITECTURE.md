@@ -2,28 +2,26 @@
 
 ## Purpose
 
-`github.com/Trysac/u1401-go-idempotency-keys` is a small, dependency-free Go library: Idempotency-key middleware on Redis: deduplicates repeated POSTs, stores the response with a TTL and resolves races between replicas
+`github.com/Trysac/u1401-go-idempotency-keys` is a Go library (package `goidempotencykeys`) that provides Idempotency-Key middleware for `net/http`. It deduplicates repeated POST requests, stores responses in Redis with a TTL and resolves races between replicas through an atomic Redis Lua script.
 
 ## Shape
 
 ```text
 caller code --> package goidempotencykeys (repository root)
                     |
-                    +-- pure functions, no I/O, no global mutable state
+                    +-- net/http middleware (Handler)
+                    +-- Redis state via github.com/redis/go-redis/v9
                     +-- internal/ (optional private helpers)
 ```
 
-- **Public API**: every exported identifier of the root package. Unexported identifiers and
-  `internal/` packages may change without a major version.
-- **Errors**: invalid input returns an error; exported sentinel errors (such as `ErrBlank`) let
-  callers branch with `errors.Is`. The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an interface (`io.Reader` or a small
-  custom one) instead of opening resources, and record the choice in an ADR.
+- **Public API**: every exported identifier of the root package, summarized in the README. Unexported identifiers and `internal/` packages may change without a major version.
+- **Errors**: invalid configuration returns an error; exported errors can be tested with `errors.Is`. Every error carries a stable code.
+- **State**: the key claim, completion and lock expiry are performed in Redis by one script, so concurrent replicas see one consistent state.
+- **Side effects**: only Redis access, through the client supplied in `Config.Client`.
 
 ## Quality contract
 
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
+The quality gates are `go vet` and `go test -race ./...`. See [TESTING.md](TESTING.md).
 
 ## Decisions
 

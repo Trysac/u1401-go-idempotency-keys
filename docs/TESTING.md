@@ -3,31 +3,25 @@
 ## Running
 
 ```sh
-go test -cover .          # tests with coverage summary
-go run ./scripts/check    # every gate, as CI and the factory run it
+go test -race ./...                                      # in-memory Redis (miniredis)
+REDIS_URL=redis://localhost:6379/0 go test -race ./...   # against a real Redis
 ```
 
 ## Policy
 
-- Statement coverage of the library (every package except `scripts/`) must stay at or above 80 %;
-  the gate fails below it.
-- Tests live in package `goidempotencykeys_test` and exercise the public API only. They assert every
-  observable effect: return values, returned errors (`errors.Is`) and their messages.
-- Prefer table-driven tests with `t.Run` subtests; document usage with runnable `Example`
-  functions, which `go test` verifies through their `// Output:` comments.
-- The race detector runs whenever cgo and a C compiler are available (always in Linux CI); the
-  gate prints why when it has to run without it.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+- Tests use miniredis by default, so they run offline. When `REDIS_URL` is set, they run against that real Redis.
+- Tests that need to advance Redis time skip with a visible warning when `REDIS_URL` is set.
+- Tests are deterministic: no dependence on test order.
 
-## Tiers
+## Coverage of behaviour
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance on small
-  fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Start the file with `//go:build conformance`; `scripts/check` adds `-tags=conformance` only in CI
-  (unless `FABRICA_CI=1`). The CI `conformance` job sets `FABRICA_CI=1` and runs the full suite. Tools are installed
-  by the optional `ci/conformance-setup.sh` (bash, CI only; verify every download against a pinned SHA-256), and
-  tagged tests skip cleanly when their tool is missing.
+- First request with a key runs the handler and stores status, headers and body with a TTL.
+- Repeat with the same key and request replays the stored response.
+- Concurrency: many concurrent retries of the same key execute the handler once and all receive the same response.
+- Different request body under the same key returns 422.
+- In-flight duplicates receive 409 with `Retry-After` or wait up to the configured limit; both paths are tested.
+- Lock expiry after a crashed handler is tested.
+- `FailOpen` and `FailClosed` behaviour on Redis errors is tested in both directions.
 
 ## Layout
 
