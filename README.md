@@ -15,7 +15,7 @@ Clients retry POST requests after timeouts, so a payment or an order can run twi
 go get github.com/Trysac/u1401-go-idempotency-keys
 ```
 
-Requires Go 1.23 or newer. The only runtime dependency is `github.com/redis/go-redis/v9` (v9.x). `github.com/alicebob/miniredis/v2` (v2.x) is a test-only dependency.
+Requires Go 1.26 or newer. The only runtime dependency is `github.com/redis/go-redis/v9` (v9.x). `github.com/alicebob/miniredis/v2` (v2.x) is a test-only dependency.
 
 ## Usage
 

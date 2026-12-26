@@ -35,7 +35,7 @@ is available) with statement coverage >= 80 % of the library, documentation mani
 
 ## Conventions
 
-- Go >= 1.23 (the `go` directive in `go.mod`), formatted with `gofmt`, clean under `go vet`.
+- Go >= 1.26 (the `go` directive in `go.mod`), formatted with `gofmt`, clean under `go vet`.
 - Standard library only unless an ADR in `docs/decisions/` justifies a dependency.
 - Every exported identifier has a doc comment; errors are returned, never panicked, and sentinel
   errors are exported so callers can use `errors.Is`.

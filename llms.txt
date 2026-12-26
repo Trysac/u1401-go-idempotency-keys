@@ -1,6 +1,6 @@
 # go-idempotency-keys
 
-> Idempotency-Key middleware for Go net/http backed by Redis: deduplicates repeated POSTs, stores the response with a TTL and resolves races between replicas. Go module `github.com/Trysac/u1401-go-idempotency-keys`, package `goidempotencykeys`, MIT licensed, Go >= 1.23, depends on go-redis v9.
+> Idempotency-Key middleware for Go net/http backed by Redis: deduplicates repeated POSTs, stores the response with a TTL and resolves races between replicas. Go module `github.com/Trysac/u1401-go-idempotency-keys`, package `goidempotencykeys`, MIT licensed, Go >= 1.26, depends on go-redis v9.
 
 ## Docs
 

@@ -4,7 +4,7 @@
 
 | Tool | Why |
 |---|---|
-| Go >= 1.23 | Oldest supported release line; one toolchain covers build, test and format. |
+| Go >= 1.26 | Oldest supported release line; one toolchain covers build, test and format. |
 | Go modules | Built-in dependency management with checksum verification (`go.sum`). |
 | go-redis v9 (`github.com/redis/go-redis/v9`) | Redis client used for the atomic claim script and stored responses. |
 | miniredis v2 (test only) | In-memory Redis used by default in tests. |
